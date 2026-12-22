@@ -1,0 +1,30 @@
+-- Create these measures in Power BI after loading cleaned_sales_data.
+Total Sales = SUM(cleaned_sales_data[Sales])
+
+Total Profit = SUM(cleaned_sales_data[Profit])
+
+Profit Margin = DIVIDE([Total Profit], [Total Sales])
+
+Total Orders = DISTINCTCOUNT(cleaned_sales_data[Order_ID])
+
+Unique Customers = DISTINCTCOUNT(cleaned_sales_data[Customer_ID])
+
+Units Sold = SUM(cleaned_sales_data[Quantity])
+
+Average Order Value = DIVIDE([Total Sales], [Total Orders])
+
+-- If you import customer_retention_summary as a separate table:
+At Risk Customers =
+CALCULATE(
+    DISTINCTCOUNT(customer_retention_summary[Customer_ID]),
+    customer_retention_summary[Engagement_Status] = "At Risk"
+)
+
+Estimated Revenue at Risk =
+SUM(customer_retention_summary[Revenue_At_Risk_Estimate])
+
+Customers Needing Attention =
+CALCULATE(
+    DISTINCTCOUNT(customer_retention_summary[Customer_ID]),
+    customer_retention_summary[Engagement_Status] = "Needs Attention"
+)
